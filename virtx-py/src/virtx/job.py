@@ -1,4 +1,4 @@
-"""What every job's log shares: each entry numbered, and the mark of a log cut short.
+""""What every job's log shares: each entry numbered, and the mark of a log cut short.
 
 A job, an image's build, pull or push or a process in a sandbox, runs on the server apart from
 the request that started it. Its log is read with the client's ``*_job_log``, from its start or
@@ -14,7 +14,7 @@ from collections.abc import AsyncGenerator, AsyncIterator, Awaitable, Callable, 
 from dataclasses import dataclass
 from typing import Any, Generic, Protocol, TypeVar
 
-J = TypeVar("J")
+J = TypeVar("J", covariant=True)
 E = TypeVar("E")
 T = TypeVar("T")
 T_co = TypeVar("T_co", covariant=True)
@@ -100,3 +100,4 @@ class StartedJob(Generic[J, E]):
         finally:
             if isinstance(log, AsyncGenerator):
                 await log.aclose()
+"
